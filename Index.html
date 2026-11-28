@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tusharkant – IT Support turning Cyber Defender</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b18;--panel:rgba(16,23,48,.72);--ink:#e9efff;--muted:#9fb0d6;--cyan:#22e4ff;--pink:#ff3d8b;--lime:#9dff4a;--violet:#8b5cff;--line:rgba(120,150,255,.25);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.65 "Space Grotesk",system-ui,sans-serif;overflow-x:hidden}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.glow{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(600px 400px at 15% 10%,rgba(139,92,255,.22),transparent),radial-gradient(600px 400px at 90% 60%,rgba(34,228,255,.14),transparent)}
+.wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:0 24px}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:6px}
+a{color:var(--cyan)}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-size:.95rem}
+nav b{font-family:"JetBrains Mono",monospace;color:var(--lime)}
+nav div{display:flex;gap:22px}
+nav a{color:var(--ink);text-decoration:none;position:relative}
+nav a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--pink);transition:width .25s}
+nav a:hover::after{width:100%}
+.hero{min-height:84vh;display:flex;flex-direction:column;justify-content:center;padding:40px 0 60px}
+.term{font-family:"JetBrains Mono",monospace;font-size:.95rem;color:var(--lime);min-height:1.6em}
+.term i{display:inline-block;width:9px;height:1.1em;background:var(--lime);vertical-align:-3px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+h1{font-size:clamp(2.6rem,8vw,5.6rem);line-height:1;letter-spacing:-.03em;margin:18px 0 22px;font-weight:700}
+.glitch{position:relative;display:inline-block;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:flow 6s linear infinite}
+@keyframes flow{to{background-position:200% 0}}
+.hero p{max-width:56ch;color:var(--muted);font-size:1.15rem;margin:0 0 30px}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{position:relative;overflow:hidden;display:inline-block;padding:14px 28px;border-radius:12px;font-weight:700;text-decoration:none;color:#06101f;background:linear-gradient(120deg,var(--cyan),var(--lime));transition:transform .2s,box-shadow .2s;box-shadow:0 0 0 rgba(34,228,255,0)}
+.btn::before{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);transition:left .6s}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 10px 34px rgba(34,228,255,.55)}
+.btn:hover::before{left:130%}
+.btn:active{transform:scale(.97)}
+.btn.o{background:transparent;color:var(--pink);border:2px solid var(--pink)}
+.btn.o:hover{background:var(--pink);color:#fff;box-shadow:0 10px 34px rgba(255,61,139,.55)}
+.score{margin-top:34px;display:inline-flex;gap:12px;align-items:center;padding:10px 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);backdrop-filter:blur(6px);font-family:"JetBrains Mono",monospace;font-size:.88rem;max-width:100%}
+.score b{color:var(--pink);font-size:1.3rem;min-width:2ch}
+section{padding:72px 0}
+h2{font-size:clamp(1.8rem,4vw,2.8rem);margin:0 0 10px;letter-spacing:-.02em}
+.lead{color:var(--muted);max-width:60ch;margin:0 0 36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{position:relative;background:var(--panel);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:16px;padding:24px;transition:transform .15s,border-color .3s;transform-style:preserve-3d}
+.card::before{content:"";position:absolute;inset:0;border-radius:16px;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(34,228,255,.22),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover{border-color:var(--cyan)}.card:hover::before{opacity:1}
+.card h3{margin:0 0 8px;font-size:1.2rem}.card p{margin:0;color:var(--muted);font-size:.98rem}
+.ico{font-size:1.8rem;display:block;margin-bottom:10px}
+.tag{font-family:"JetBrains Mono",monospace;font-size:.75rem;color:var(--pink);border:1px solid var(--pink);border-radius:999px;padding:2px 10px;display:inline-block;margin-bottom:10px}
+.bars{display:grid;gap:22px;max-width:760px}
+.bar h3{display:flex;justify-content:space-between;margin:0 0 8px;font-size:1.05rem}
+.bar h3 span{font-family:"JetBrains Mono",monospace;font-size:.85rem;color:var(--lime)}
+.track{height:12px;border-radius:99px;background:rgba(120,150,255,.15);overflow:hidden}
+.fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--violet),var(--cyan));transition:width 1.4s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 14px var(--cyan)}
+.bar p{margin:6px 0 0;color:var(--muted);font-size:.95rem}
+.note{font-size:.9rem;color:var(--muted);margin:0 0 26px}
+.posts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.post{display:flex;flex-direction:column}
+.post.big{grid-column:1/-1}
+.post.big h3{font-size:1.8rem;line-height:1.15;max-width:30ch}
+.post.big p{max-width:60ch}
+.meta{font-family:"JetBrains Mono",monospace;font-size:.8rem;color:var(--muted);margin-bottom:12px;display:flex;gap:14px;flex-wrap:wrap}
+.meta em{font-style:normal;color:var(--lime)}
+.post h3 a{color:var(--ink);text-decoration:none}
+.post h3 a:hover{color:var(--cyan)}
+.more{margin-top:auto;padding-top:16px;font-weight:700;color:var(--cyan);text-decoration:none}
+.more:hover{color:var(--lime)}
+.htb{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.htb .who{flex:1 1 220px}.htb .who h3{margin:0 0 4px;font-size:1.4rem}.htb .who p{margin:0 0 16px}
+.badges{flex:2 1 320px;display:flex;flex-wrap:wrap;gap:10px}
+.badge{display:inline-flex;gap:8px;align-items:center;padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(120,150,255,.1);font-weight:500;transition:border-color .2s,transform .2s}
+.badge:hover{border-color:var(--lime);transform:translateY(-2px)}
+.snap{font-size:.82rem;color:var(--muted);margin-top:16px}
+.term{border-bottom:2px dotted var(--cyan);cursor:help;color:var(--ink);transition:color .2s,border-color .2s}
+.term:hover,.term:focus-visible,.term.open{color:var(--lime);border-color:var(--lime)}
+#tip{position:fixed;z-index:50;left:0;top:0;max-width:290px;padding:14px 16px;background:#0c1330;border:1px solid var(--cyan);border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.55),0 0 22px rgba(34,228,255,.25);font-size:.92rem;line-height:1.5;opacity:0;pointer-events:none;transform:translateY(6px);transition:opacity .18s,transform .18s}
+#tip.on{opacity:1;transform:none}
+#tip b{display:block;font-family:"JetBrains Mono",monospace;font-size:.78rem;color:var(--lime);margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
+.hint{font-size:.88rem;color:var(--muted);margin:-22px 0 28px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+footer{position:relative;z-index:1;text-align:center;padding:80px 24px 90px}
+footer h2{font-size:clamp(2rem,6vw,3.6rem)}footer p{color:var(--muted);max-width:50ch;margin:0 auto 26px}
+.links{margin-top:26px;display:flex;gap:22px;justify-content:center;flex-wrap:wrap}
+@media(max-width:700px){nav div a:nth-child(-n+3){display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas><div class="glow"></div>
+<div class="wrap">
+<nav><b>~/tusharkant</b><div><a href="#skills">Skills</a><a href="#blog">Blog</a><a href="#labs">Projects</a><a href="#contact">Contact</a></div></nav>
+<main>
+<div class="hero">
+<div class="term" id="term" aria-label="whoami: Tusharkant, IT support associate"><span id="tt"></span><i></i></div>
+<h1>Fixing IT problems today.<br><span class="glitch">Defending against attacks next.</span></h1>
+<p>I’m an IT support associate becoming a cybersecurity professional. I already deal with locked accounts, suspicious emails and worried users every day. Now I’m learning how attacks work so I can stop them.</p>
+<div class="btns"><a class="btn" href="#labs">See my projects</a><a class="btn o" href="#contact">Hire me</a></div>
+<div class="score" role="status">Threats blocked by this page: <b id="cnt">0</b><span style="color:var(--muted)">Click anywhere to launch one</span></div>
+</div>
+
+<section id="skills">
+<h2 class="rv">Skills I bring from support</h2>
+<p class="lead rv">Security teams need people who already understand real users and real systems.</p>
+<div class="grid">
+<div class="card rv"><span class="ico">🔑</span><h3>Accounts and access</h3><p>I reset passwords and manage permissions daily, which is where most attacks begin.</p></div>
+<div class="card rv"><span class="ico">🔍</span><h3>Troubleshooting</h3><p>I find the real cause of a problem. Investigating an incident works the same way.</p></div>
+<div class="card rv"><span class="ico">💬</span><h3>Clear communication</h3><p>I explain technical issues in plain language, so people actually follow security advice.</p></div>
+<div class="card rv"><span class="ico">🧘</span><h3>Calm under pressure</h3><p>I stay organised when urgent tickets pile up.</p></div>
+</div>
+</section>
+
+<section id="htb">
+<h2 class="rv">My Hack The Box profile</h2>
+<p class="lead rv">Hack The Box is a training platform where people practise real security skills. These are the badges I have earned there.</p>
+<div class="card htb rv">
+<div class="who"><h3>@Tusharkant</h3><p>India</p><a class="btn" href="https://profile.hackthebox.com/profile/01a1b776-21e0-72e4-9f88-560d820b61b5" target="_blank" rel="noopener">Open my profile</a></div>
+<div class="badges"><span class="badge">🛡️ SOC Initiate</span><span class="badge">🧰 Start building your arsenal</span><span class="badge">📚 Philomath</span><span class="badge">⚒️ Half-Decade Hacksmith</span><span class="badge">🎓 Academician</span><span class="badge">🔓 Unwavering User</span></div>
+</div>
+<p class="snap rv">Badges copied from my public profile on 27 Nov 2026. The profile link always shows the latest.</p>
+</section>
+
+<section id="blog">
+<h2 class="rv">Blog</h2>
+<p class="lead rv">What I learn on the help desk and in my security studies, written in plain language.</p>
+<p class="hint rv">Words with a dotted underline have a short explanation. Hover over them, or tap on a phone.</p>
+<p class="note rv">These are sample posts. Replace each title and summary with something you have really written, and point each link to the full post.</p>
+<div class="posts">
+<article class="card post big rv"><div class="meta"><em>Featured</em><span>Sample date</span><span>4 min read</span></div><span class="tag">sample, replace me</span><h3><a href="#">What a password reset taught me about security</a></h3><p>Every day I verify who is calling before I reset an account. This post explains why that one step matters so much, how attackers use <span class="term" tabindex="0" data-def="Tricking a person, instead of hacking a computer, into giving away access or information.">social engineering</span> to skip it, and why <span class="term" tabindex="0" data-def="A second check after your password, such as a code on your phone, so a stolen password alone is not enough.">multi-factor authentication</span> helps.</p><a class="more" href="#">Read post</a></article>
+<article class="card post rv"><div class="meta"><span>Sample date</span><span>3 min read</span></div><span class="tag">sample, replace me</span><h3><a href="#">5 signs of a phishing email</a></h3><p>The warning signs I see most often in <span class="term" tabindex="0" data-def="A fake email or message that pretends to be someone you trust, to trick you into clicking a bad link or sharing a password.">phishing</span> emails that users send me to check.</p><a class="more" href="#">Read post</a></article>
+<article class="card post rv"><div class="meta"><span>Sample date</span><span>6 min read</span></div><span class="tag">sample, replace me</span><h3><a href="#">My first hands-on lab, step by step</a></h3><p>What I tried, where I got stuck, and what I learned from my first lab on a <span class="term" tabindex="0" data-def="A pretend computer that runs inside your real one, so you can practise hacking safely without risking anything.">virtual machine</span>.</p><a class="more" href="#">Read post</a></article>
+<article class="card post rv"><div class="meta"><span>Sample date</span><span>5 min read</span></div><span class="tag">sample, replace me</span><h3><a href="#">From help desk to security: what carries over</a></h3><p>The support skills that apply directly to <span class="term" tabindex="0" data-def="Security Operations Center: the team that watches a company&#39;s systems all day for signs of an attack.">SOC</span> analyst work, and the gaps I am working on.</p><a class="more" href="#">Read post</a></article>
+</div>
+</section>
+
+<section id="labs">
+<h2 class="rv">Projects</h2>
+<p class="lead rv">Small practical work that proves what I can do.</p>
+<div class="grid">
+<div class="card rv"><span class="tag">sample, replace me</span><h3>Home lab</h3><p>A virtual network on my own computer where I practise setting up and securing systems.</p></div>
+<div class="card rv"><span class="tag">sample, replace me</span><h3>Phishing awareness guide</h3><p>A one-page guide for coworkers on spotting fake emails, using real examples.</p></div>
+<div class="card rv"><span class="tag">sample, replace me</span><h3>Lab write-ups</h3><p>Plain-language notes on training rooms I finished and what I learned.</p></div>
+</div>
+</section>
+</main>
+</div>
+<footer id="contact">
+<h2>Let’s talk security.</h2>
+<p>I’m open to junior security roles, internships and advice from people in the field.</p>
+<a class="btn" href="mailto:omtusharkant@proton.me">omtusharkant@proton.me</a>
+<div class="links"><a href="tel:7605931480">7605931480</a><a href="https://profile.hackthebox.com/profile/01a1b776-21e0-72e4-9f88-560d820b61b5" target="_blank" rel="noopener">Hack The Box</a><a href="#">LinkedIn</a><a href="#">GitHub</a></div>
+</footer>
+
+<div id="tip" role="tooltip"></div>
+
+<script>
+(function(){
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* typing line */
+var msg='> whoami: Tusharkant, IT support associate turning cyber defender',tt=document.getElementById('tt'),i=0;
+if(RM){tt.textContent=msg}else{(function type(){tt.textContent=msg.slice(0,++i);if(i<msg.length)setTimeout(type,45)})()}
+/* reveal + bars */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');var f=e.target.querySelector('.fill');if(f)f.style.width=f.dataset.w+'%';io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+/* glossary popups */
+var tip=document.getElementById('tip'),cur=null;
+function showTip(el){if(cur)cur.classList.remove('open');cur=el;el.classList.add('open');
+tip.innerHTML='<b></b><span></span>';tip.firstChild.textContent=el.textContent;tip.lastChild.textContent=el.dataset.def;
+el.setAttribute('aria-describedby','tip');tip.classList.add('on');
+var r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight,l=Math.max(12,Math.min(r.left+r.width/2-w/2,innerWidth-w-12)),t=r.bottom+10;
+if(t+h>innerHeight-12)t=Math.max(12,r.top-h-10);tip.style.left=l+'px';tip.style.top=t+'px'}
+function hideTip(){tip.classList.remove('on');if(cur){cur.classList.remove('open');cur.removeAttribute('aria-describedby');cur=null}}
+document.querySelectorAll('.term').forEach(function(el){
+el.addEventListener('mouseenter',function(){showTip(el)});el.addEventListener('mouseleave',hideTip);
+el.addEventListener('focus',function(){showTip(el)});el.addEventListener('blur',hideTip);
+el.addEventListener('click',function(e){e.stopPropagation();cur===el?hideTip():showTip(el)})});
+addEventListener('click',hideTip);addEventListener('scroll',hideTip,{passive:true});
+addEventListener('keydown',function(e){if(e.key==='Escape')hideTip()});
+/* card glow */
+document.querySelectorAll('.card').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})});
+/* network background */
+var cv=document.getElementById('bg'),x=cv.getContext('2d'),W,H,N=[],T=[],P=[],mouse={x:-999,y:-999},cnt=0,cE=document.getElementById('cnt');
+function size(){var d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);var n=W<700?32:62;while(N.length<n)N.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35});N.length=n}
+size();addEventListener('resize',size);
+addEventListener('pointermove',function(e){mouse.x=e.clientX;mouse.y=e.clientY});
+function threat(px,py){T.push({x:px,y:py,t:0})}
+addEventListener('click',function(e){if(e.target.closest('a,button'))return;threat(e.clientX,e.clientY)});
+setInterval(function(){if(!document.hidden&&T.length<4&&!RM)threat(Math.random()*W,Math.random()*H)},2600);
+function draw(){
+x.clearRect(0,0,W,H);
+N.forEach(function(n){if(!RM){n.x+=n.vx;n.y+=n.vy;if(n.x<0||n.x>W)n.vx*=-1;if(n.y<0||n.y>H)n.vy*=-1}});
+for(var a=0;a<N.length;a++){
+ for(var b=a+1;b<N.length;b++){var dx=N[a].x-N[b].x,dy=N[a].y-N[b].y,d=Math.sqrt(dx*dx+dy*dy);
+  if(d<140){x.strokeStyle='rgba(34,228,255,'+(.28*(1-d/140))+')';x.lineWidth=1;x.beginPath();x.moveTo(N[a].x,N[a].y);x.lineTo(N[b].x,N[b].y);x.stroke();
+   if(!RM&&Math.random()<.0007&&P.length<14)P.push({a:N[a],b:N[b],t:0})}}
+ var mx=N[a].x-mouse.x,my=N[a].y-mouse.y,md=Math.sqrt(mx*mx+my*my);
+ if(md<170){x.strokeStyle='rgba(157,255,74,'+(.55*(1-md/170))+')';x.beginPath();x.moveTo(N[a].x,N[a].y);x.lineTo(mouse.x,mouse.y);x.stroke()}
+ x.fillStyle='rgba(180,200,255,.8)';x.beginPath();x.arc(N[a].x,N[a].y,2,0,7);x.fill()}
+P=P.filter(function(p){p.t+=.02;var px=p.a.x+(p.b.x-p.a.x)*p.t,py=p.a.y+(p.b.y-p.a.y)*p.t;x.fillStyle='#9dff4a';x.shadowColor='#9dff4a';x.shadowBlur=12;x.beginPath();x.arc(px,py,3,0,7);x.fill();x.shadowBlur=0;return p.t<1});
+T=T.filter(function(t){t.t+=.012;var r=6+t.t*40;
+ if(t.t<.55){x.fillStyle='#ff3d8b';x.shadowColor='#ff3d8b';x.shadowBlur=16;x.beginPath();x.arc(t.x,t.y,5,0,7);x.fill();x.shadowBlur=0;x.strokeStyle='rgba(255,61,139,.6)';x.beginPath();x.arc(t.x,t.y,r,0,7);x.stroke()}
+ else{x.strokeStyle='rgba(157,255,74,'+(1-t.t)+')';x.lineWidth=2;x.beginPath();x.arc(t.x,t.y,r,0,7);x.stroke();x.lineWidth=1;x.fillStyle='rgba(157,255,74,'+(1-t.t)+')';x.font='12px JetBrains Mono,monospace';x.fillText('BLOCKED',t.x-26,t.y-r-6);
+  if(!t.done){t.done=1;cnt++;cE.textContent=cnt}}
+ return t.t<1});
+if(!RM)requestAnimationFrame(draw)}
+draw();
+if(RM)setInterval(draw,1000);
+})();
+</script>
+</body>
+</html>
